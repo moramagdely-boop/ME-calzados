@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Anton&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  
+  --color-editorial-bg: #0A0A0A;
+  --color-editorial-panel: #111111;
+  --color-editorial-card: #1A1A1A;
+  --color-editorial-accent: #FF5A00;
+  --color-editorial-muted: #A0A0A0;
+}
+
+@layer base {
+  body {
+    @apply bg-editorial-bg text-white antialiased overflow-x-hidden font-sans;
+  }
+
+  h1, h2, h3, .logo-text {
+    @apply font-display uppercase tracking-wider;
+  }
+}
+
+@layer components {
+  .cta-button {
+    @apply bg-editorial-accent text-white px-10 py-4 font-bold uppercase tracking-widest text-sm rounded transition-all duration-300;
+    box-shadow: 0 0 20px rgba(255, 90, 0, 0.4);
+  }
+
+  .cta-button:hover {
+    @apply opacity-90 scale-[1.02];
+  }
+
+  .section-title {
+    @apply text-[11px] uppercase tracking-[0.2em] text-editorial-muted mb-4 block font-bold;
+  }
+
+  .badge-editorial {
+    @apply text-[9px] px-2 py-1 bg-zinc-800 text-white rounded-full border border-white/10 uppercase tracking-widest;
+  }
+}
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-editorial-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-editorial-accent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fff;
+}
+
+
